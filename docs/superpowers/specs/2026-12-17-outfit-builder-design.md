@@ -47,7 +47,12 @@ Kullanıcı A'yı seçti: satın alma + global hedefiyle uyumlu tek yol.
   - *Hesap + kayıtlı kombinler:* Sunucu veritabanında; kombin ürün kimliklerini saklar, açılışta güncel fiyatla gösterilir, tükenen parça işaretlenir.
 - **Gizli anahtarlar** yalnızca sunucuda, ortam değişkenlerinde.
 
+## Kullanıcı kararları
+- **Ağ onayı yok:** v1 geliştirme örnek akış verisiyle başlar. Ingestion, ağdan bağımsız bir `FeedSource` arayüzü üzerinden yazılır; örnek CSV/JSON akışı ilk uygulamadır, gerçek ağlar onaylandıkça eklenir.
+- **Başlangıç bölgeleri:** ABD (USD) ve AB (EUR). GDPR geçerlidir: açık rıza, hesap silme, veri dışa aktarma, sunucu AB'de veya GDPR uyumlu barındırma.
+
 ## Kurucunun kararları (kullanıcı onayına açık)
+- **Maliyet:** Bütçe belirtilmedi; v1 sade kurulur: tek Ktor servisi + PostgreSQL, Docker ile, ucuz tek barındırmaya uygun. Kuyruk/ayrı servis gerekirse sonra.
 - **Fiyat tazeliği:** Liste verisi en fazla 24 saatlik olabilir; daha eskisi gösterilmez. "Satın al" yönlendirmesinden önce, ağın ürün API'si varsa fiyat ve stok o an tekrar kontrol edilir. API yoksa yanında "son güncelleme: X saat önce" bilgisi gösterilir.
 - **Uyum etiketleme:** Başlangıçta kurallar ve anahtar kelimeler kullanılır: kategori eşleme, renk sözlüğü ve marka/kategori bazlı tarz etiketleri. Feed'den çıkarılamayan etiketler için ingestion sırasında opsiyonel bir LLM zenginleştirme adımı eklenir. Bu adım arkaya takılabilir tasarlanır, sonuçlar önbellekte tutulur.
 - **Hesapsız kullanım:** Kombin oluşturma ve swap hesapsız çalışır; bölge ve marka tercihleri cihazda saklanır. Kaydetmek için giriş gerekir. Giriş yapılınca cihazdaki tercihler hesaba taşınır.
